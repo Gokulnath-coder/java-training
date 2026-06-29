@@ -1,11 +1,11 @@
+import com.swiggy.model.Food;
+import com.swiggy.model.Restaurant;
 import com.swiggy.service.BookingService;
 import com.swiggy.service.MenuService;
 import com.swiggy.service.PaymentService;
-import com.swiggy.model.Food;
-import com.swiggy.model.Restaurant;
 import java.util.Scanner;
 
-public class main {
+public class Main {
 
     private static MenuService menuService = new MenuService();
     private static BookingService bookingService = new BookingService();
@@ -29,7 +29,7 @@ public class main {
                 case 3: checkout();          break;
                 case 4: viewOrderHistory();  break;
                 case 5:
-                    System.out.println("\nThank you for using Swiggy! Goodbye!\n");
+                    System.out.println("\nThank you for using Swiggy! Goodbye!");
                     running = false;
                     break;
                 default:
@@ -39,7 +39,6 @@ public class main {
         scanner.close();
     }
 
-    // ─────────────── BROWSE RESTAURANTS ───────────────
     private static void browseRestaurants() {
         menuService.displayAllRestaurants();
         int restId = getIntInput("Select Restaurant ID (0 to go back): ");
@@ -62,7 +61,6 @@ public class main {
         browseMenu(restaurant);
     }
 
-    // ─────────────── BROWSE MENU ───────────────
     private static void browseMenu(Restaurant restaurant) {
         boolean inMenu = true;
         while (inMenu) {
@@ -80,7 +78,6 @@ public class main {
         }
     }
 
-    // ─────────────── ADD TO CART ───────────────
     private static void addItemToCart(Restaurant restaurant) {
         int foodId = getIntInput("Enter Food ID to add: ");
         Food food = menuService.getFoodById(restaurant, foodId);
@@ -92,7 +89,6 @@ public class main {
         bookingService.addToCart(food, qty);
     }
 
-    // ─────────────── VIEW CART ───────────────
     private static void viewCart() {
         bookingService.displayCart();
         if (!bookingService.isCartEmpty()) {
@@ -101,14 +97,13 @@ public class main {
             System.out.println("0. Back");
             int choice = getIntInput("Enter choice: ");
             switch (choice) {
-                case 1: checkout();        break;
-                case 2: removeFromCart();  break;
+                case 1: checkout();       break;
+                case 2: removeFromCart(); break;
                 case 0: break;
             }
         }
     }
 
-    // ─────────────── REMOVE FROM CART ───────────────
     private static void removeFromCart() {
         int foodId = getIntInput("Enter Food ID to remove: ");
         Restaurant restaurant = bookingService.getSelectedRestaurant();
@@ -118,7 +113,6 @@ public class main {
         else System.out.println("Item not found.");
     }
 
-    // ─────────────── CHECKOUT ───────────────
     private static void checkout() {
         if (bookingService.isCartEmpty()) {
             System.out.println("Your cart is empty. Add items first.");
@@ -140,12 +134,10 @@ public class main {
         bookingService.clearCart();
     }
 
-    // ─────────────── ORDER HISTORY ───────────────
     private static void viewOrderHistory() {
         paymentService.displayOrderHistory();
     }
 
-    // ─────────────── HELPERS ───────────────
     private static void printBanner() {
         System.out.println("╔══════════════════════════════════════╗");
         System.out.println("║        SWIGGY - Food Delivery        ║");
